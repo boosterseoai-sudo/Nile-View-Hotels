@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #102A43;
+  --color-navy-deep: #0B1E30;
+  --color-navy-soft: #1E3E5C;
+  --color-gold: #C5A46D;
+  --color-gold-dark: #A68650;
+  --color-gold-soft: #EFE6D5;
+  --color-ivory: #F8F6F1;
+  --color-ivory-deep: #EFEBE2;
+  --color-charcoal: #252525;
+  --color-muted: #5F666D;
+
+  --font-serif: "Cormorant Garamond", "Noto Sans Ethiopic", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Ethiopic", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-handwriting: "Caveat", "Noto Sans Ethiopic", cursive;
+  --font-nav: "Playfair Display", "Noto Sans Ethiopic", Georgia, serif;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scrollCue {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(0, 6px, 0);
+    opacity: 1;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F8F6F1;
+    color: #252525;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .lang-am h1, .lang-am h2, .lang-am h3, .lang-am .font-display,
+  .lang-ti h1, .lang-ti h2, .lang-ti h3, .lang-ti .font-display {
+    font-family: "Noto Sans Ethiopic", "Cormorant Garamond", sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-handwriting {
+    font-family: var(--font-handwriting);
+  }
+
+  .font-nav {
+    font-family: var(--font-nav);
+  }
+
+  .lang-am .font-nav,
+  .lang-ti .font-nav {
+    font-family: "Noto Sans Ethiopic", "Playfair Display", Georgia, serif;
+  }
+}
+
+@keyframes kenBurns {
+  from {
+    transform: scale3d(1, 1, 1);
+  }
+  to {
+    transform: scale3d(1.03, 1.03, 1);
+  }
+}
+
+@keyframes slideProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes logoPulseBlink {
+  0%, 100% {
+    opacity: 1;
+    color: #F59000;
+  }
+  50% {
+    opacity: 0.35;
+    color: #001B87;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-delay {
+  animation: fadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.animate-scroll-cue {
+  animation: scrollCue 2.2s ease-in-out infinite;
+}
+
+.animate-ken-burns {
+  animation: kenBurns 9s ease-out forwards;
+  will-change: transform;
+}
+
+.animate-slide-progress {
+  transform-origin: left center;
+  animation: slideProgress 6s linear forwards;
+  will-change: transform;
+}
+
+.animate-logo-blink {
+  animation: logoPulseBlink 1.8s ease-in-out infinite;
+}
+
+/* Right-Side 3D Flip-In & Flip-Out Dock */
+.flip-dock-stage {
+  perspective: 1200px;
+}
+
+.flip-dock-tab {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+}
+
+.flip-dock-panel {
+  transform-origin: right center;
+  transform: rotateY(-88deg);
+  opacity: 0;
+  backface-visibility: hidden;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.flip-dock-panel.is-open {
+  transform: rotateY(0deg);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-up-delay,
+  .animate-scroll-cue,
+  .animate-ken-burns,
+  .animate-slide-progress,
+  .animate-logo-blink {
+    animation: none !important;
+  }
+  .flip-dock-tab,
+  .flip-dock-panel {
+    transition: opacity 0.15s ease !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

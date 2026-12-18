@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ናይል ቪው ሆቴል — Nile View Hotels</title>
+  <meta name="description" content="Three destinations. One exceptional experience. Luxury hotels in Bahir Dar, Gondar, and Debre Tabor, Ethiopia." />
+  <link rel="preload" as="image" href="/assets/aistudio/exterior_7312d91e.webp" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Ethiopic:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Transparent-to-Solid Header -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup" aria-label="ናይል ቪው ሆቴል Home">
+        <span class="logo-ring">
+          <img src="/assets/aistudio/Abstract_Navy_Globe_with_Orange_Sun_250505fb.png" alt="ናይል ቪው ሆቴል Logo" />
+        </span>
+        <span class="brand-name" id="brand-name">ናይል ቪው ሆቴል</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#top" data-i18n="nav.home">Home</a>
+        <a href="#our-hotels" data-i18n="nav.hotels">Our Hotels</a>
+        <a href="#rooms-explorer" data-i18n="nav.rooms">Rooms &amp; Suites</a>
+        <a href="#experiences" data-i18n="nav.experiences">Experiences &amp; Spa</a>
+        <a href="#meetings" data-i18n="nav.meetings">Meetings &amp; Events</a>
+        <a href="#offers" data-i18n="nav.offers">Special Offers</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-dropdown" id="lang-dropdown">
+          <button type="button" id="lang-toggle-btn" class="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select Language">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="lang-code-label">EN</span>
+            <span class="lang-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div id="lang-menu" class="lang-menu hidden" role="listbox" aria-label="Language options">
+            <button type="button" class="lang-opt active" data-lang="en" data-short="EN">English (EN)</button>
+            <button type="button" class="lang-opt" data-lang="am" data-short="አማ">አማርኛ (አማ)</button>
+            <button type="button" class="lang-opt" data-lang="om" data-short="OM">Afaan Oromoo (OM)</button>
+            <button type="button" class="lang-opt" data-lang="ti" data-short="ትግ">ትግርኛ (ትግ)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Unobstructed Full-Width Cinematic Hero Slideshow -->
+    <section class="hero" id="hero-carousel" aria-label="Nile View Hotels Gallery">
+      <div id="hero-slides" class="hero-slides"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <button type="button" id="hero-prev" class="hero-arrow hero-arrow-left" aria-label="Previous slide">&#10094;</button>
+      <button type="button" id="hero-next" class="hero-arrow hero-arrow-right" aria-label="Next slide">&#10095;</button>
+
+      <div class="container hero-controls">
+        <div class="hero-caption-wrap">
+          <div class="hero-caption-line">
+            <span class="gold-dot"></span>
+            <p id="hero-caption" class="hero-caption">Nile View Hotel — Evening Welcome</p>
+          </div>
+          <div class="hero-dots-row">
+            <span id="hero-counter" class="hero-counter">01 / 12</span>
+            <div id="hero-dots" class="hero-dots" role="tablist"></div>
+          </div>
+        </div>
+        <a href="#booking-bar" class="scroll-cue" aria-label="Scroll to booking search">&#8595;</a>
+      </div>
+    </section>
+
+    <!-- Luxury Booking Search Strip -->
+    <section id="booking-bar" class="container booking-wrap">
+      <form id="booking-search-form" class="booking-panel">
+        <div class="booking-grid">
+          <label class="field">
+            <span data-i18n="booking.selectHotel">Property</span>
+            <select id="search-property" required>
+              <option value="bahir-dar">Bahir Dar</option>
+              <option value="gondar">Gondar</option>
+              <option value="debre-tabor" disabled>Debre Tabor (Coming Soon)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="booking.checkIn">Check-in</span>
+            <input type="date" id="search-checkin" required />
+          </label>
+          <label class="field">
+            <span data-i18n="booking.checkOut">Check-out</span>
+            <input type="date" id="search-checkout" required />
+          </label>
+          <label class="field">
+            <span data-i18n="booking.adults">Adults</span>
+            <select id="search-adults">
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="booking.children">Children</span>
+            <select id="search-children">
+              <option value="0" selected>0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+            </select>
+          </label>
+          <div class="field-btn">
+            <button type="submit" class="btn-navy btn-full" data-i18n="booking.search">Search Availability</button>
+          </div>
+        </div>
+        <p id="direct-note" class="handwriting-blink" data-i18n="booking.note">
+          Book directly with us for exclusive offers, personalized service, and a seamless reservation experience — such as early check-in/out and shuttle service.
+        </p>
+      </form>
+    </section>
+
+    <!-- Introducing Nile View Hotels (with Full Exterior Building View) -->
+    <section class="container editorial-intro">
+      <div class="intro-text">
+        <p class="eyebrow" data-i18n="intro.eyebrow">Introducing Nile View Hotels</p>
+        <h1 class="section-title" data-i18n="intro.title">More Than a Stay. An Experience to Remember.</h1>
+        <p class="body-muted" data-i18n="intro.desc">
+          At Nile View Hotels, we bring together exceptional hospitality, thoughtful comfort, and the distinctive character of Ethiopia. Across three destinations, we create memorable experiences for business and leisure travelers.
+        </p>
+      </div>
+      <div class="intro-photos">
+        <div class="photo-frame contain-frame">
+          <img src="/assets/aistudio/exterior_building_nile_view_9f70d6e4.jpg" alt="Nile View Hotel main building exterior view" loading="lazy" decoding="async" />
+        </div>
+        <div class="photo-frame tall-frame">
+          <img src="/assets/aistudio/Radiant_Atrium_Welcome_Chandelier_0cd6f133.webp" alt="Nile View Hotel grand atrium chandelier" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Hospitality Experiences -->
+    <section id="experiences" class="surface-white border-y">
+      <div class="container section-pad">
+        <div class="exp-header-row">
+          <div class="exp-header-main">
+            <div class="eyebrow-rule">
+              <span class="gold-hairline" aria-hidden="true"></span>
+              <p class="eyebrow" data-i18n="exp.eyebrow">Signature Hospitality Experiences</p>
+            </div>
+            <h2 class="section-title exp-title" data-i18n="exp.title">Thoughtfully Crafted Stays for Leisure, Diplomacy &amp; Gatherings</h2>
+          </div>
+        </div>
+        <div class="grid-3 mt-lg">
+          <article class="exp-card">
+            <img src="/assets/aistudio/Bright_Modern_Hotel_Room_with_Purple_Accents_916eb399.webp" alt="Elegant Accommodation" loading="lazy" decoding="async" />
+            <h3>Elegant Accommodation</h3>
+            <p>Quiet, warmly finished king rooms, twin accommodations, and suites crafted for restful nights.</p>
+          </article>
+          <article class="exp-card">
+            <img src="/assets/aistudio/Elegant_Purple-Accented_Restaurant_Dining_Room_6630feaf.webp" alt="Exceptional Dining" loading="lazy" decoding="async" />
+            <h3>Exceptional Dining</h3>
+            <p>Thoughtfully set dining halls celebrating authentic Ethiopian hospitality and international cuisine.</p>
+          </article>
+          <article class="exp-card">
+            <img src="/assets/aistudio/Elegant_Illuminated_Modern_Bar_fcf48b76.webp" alt="Bar" loading="lazy" decoding="async" />
+            <h3>Bar</h3>
+            <p>Modern bar spaces designed for relaxed evenings after meetings or lake excursions.</p>
+          </article>
+          <article class="exp-card">
+            <img src="/assets/aistudio/Elegant_Burgundy_Wedding_Banquet_Hall_c2b75873.webp" alt="Events & Celebrations" loading="lazy" decoding="async" />
+            <h3>Events &amp; Celebrations</h3>
+            <p>Grand banquet halls, floral wedding arches, and tailored setups for milestone celebrations.</p>
+          </article>
+          <article class="exp-card">
+            <img src="/assets/aistudio/Elegant_U-Shaped_Conference_Room_a2f30d5b.webp" alt="Meetings & Conferences" loading="lazy" decoding="async" />
+            <h3>Meetings &amp; Conferences</h3>
+            <p>6 halls in Bahir Dar (500+ to 30 syndicate rooms) and 3 in Gondar (200 to 40) for summits.</p>
+          </article>
+          <article class="exp-card">
+            <img src="/assets/aistudio/Modern_U-Shaped_Conference_Room_134d11f5.webp" alt="Meeting Hall" loading="lazy" decoding="async" />
+            <h3>Meeting Hall</h3>
+            <p>Modern U-shaped executive boardrooms and syndicate meeting halls with smart AV displays.</p>
+          </article>
+        </div>
+
+        <!-- Luxury Spa & Wellness + Direct Spa Booking Widget -->
+        <div class="spa-block">
+          <div class="spa-header">
+            <div>
+              <p class="eyebrow">Luxury Spa &amp; Wellness</p>
+              <h2 class="section-title">Restorative rituals rooted in Ethiopian botanicals.</h2>
+            </div>
+            <p class="body-muted">Unwind in our dry cedar sauna, eucalyptus steam room, and reclining massage lounge.</p>
+          </div>
+          <div class="spa-gallery">
+            <img src="/assets/aistudio/SPA_AND_WELLNESS_d74defa8.jpg" alt="Glass-enclosed timber sauna and steam corridor" loading="lazy" decoding="async" />
+            <img src="/assets/aistudio/SPA1_21bb9c64.jpg" alt="Dry cedar sauna with volcanic stones" loading="lazy" decoding="async" />
+            <img src="/assets/aistudio/Luxury_Tan_Massage_Chairs_in_Modern_Lounge_1d31844e.webp" alt="Luxury reclining tan leather massage chairs" loading="lazy" decoding="async" />
+          </div>
+
+          <form id="spa-booking-form" class="spa-widget">
+            <div class="spa-widget-info">
+              <p class="eyebrow gold-text">Direct Spa Booking</p>
+              <h3>Reserve Your Botanical Treatment</h3>
+              <p>Requests route straight to the Java backend Spa &amp; Concierge queue for therapist confirmation.</p>
+            </div>
+            <div class="spa-widget-fields">
+              <select id="spa-property" aria-label="Spa Property">
+                <option value="bahir-dar">Bahir Dar</option>
+                <option value="gondar">Gondar</option>
+                <option value="debre-tabor" disabled>Debre Tabor (Coming Soon)</option>
+              </select>
+              <select id="spa-treatment" aria-label="Botanical Treatment">
+                <option value="Coffee & Highland Honey Scrub (60 min)">Coffee &amp; Highland Honey Scrub (60 min)</option>
+                <option value="Bahir Zaf Eucalyptus Steam (45 min)">Bahir Zaf Eucalyptus Steam (45 min)</option>
+                <option value="Frankincense & Myrrh Ritual (90 min)">Frankincense &amp; Myrrh Ritual (90 min)</option>
+                <option value="Cedar Sauna & Stone Heat (45 min)">Cedar Sauna &amp; Stone Heat (45 min)</option>
+                <option value="Zero-Gravity Massage Lounge (30 min)">Zero-Gravity Massage Lounge (30 min)</option>
+              </select>
+              <input type="date" id="spa-date" required aria-label="Preferred Date" />
+              <select id="spa-time" aria-label="Preferred Time">
+                <option value="10:00">10:00</option>
+                <option value="14:00">14:00</option>
+                <option value="16:00" selected>16:00</option>
+                <option value="18:00">18:00</option>
+              </select>
+              <input type="text" id="spa-guest" placeholder="Full Name" required aria-label="Guest Name" />
+              <button type="submit" class="btn-gold">Request Spa Appointment</button>
+              <p id="spa-feedback" class="form-feedback" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Three Destinations -->
+    <section id="our-hotels" class="container section-pad">
+      <p class="eyebrow" data-i18n="hotels.eyebrow">Our Three Destinations</p>
+      <h2 class="section-title" data-i18n="hotels.title">Three distinctive destinations across northern Ethiopia.</h2>
+      <div id="destinations-grid" class="grid-3 mt-lg"></div>
+    </section>
+
+    <!-- Interactive Rooms & Suites Collection -->
+    <section id="rooms-explorer" class="surface-white border-y">
+      <div class="container section-pad">
+        <div class="section-head-row">
+          <div>
+            <p class="eyebrow">Accommodation</p>
+            <h2 class="section-title">Rooms &amp; Suites</h2>
+          </div>
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-prop="bahir-dar">Bahir Dar (5)</button>
+            <button type="button" class="tab-btn" data-prop="gondar">Gondar (5)</button>
+            <button type="button" class="tab-btn" data-prop="debre-tabor">Debre Tabor (Coming Soon)</button>
+          </div>
+        </div>
+        <div class="filter-tabs mt-md" role="tablist" aria-label="Filter by room type">
+          <button type="button" class="room-type-btn active" data-room-type="all">All Room Types</button>
+          <button type="button" class="room-type-btn" data-room-type="single">Single Room</button>
+          <button type="button" class="room-type-btn" data-room-type="king">King Room</button>
+          <button type="button" class="room-type-btn" data-room-type="twin">Twin Room</button>
+          <button type="button" class="room-type-btn" data-room-type="queen">Queen Room</button>
+          <button type="button" class="room-type-btn" data-room-type="suite">Suite Room</button>
+        </div>
+        <div id="rooms-list" class="rooms-grid mt-lg"></div>
+      </div>
+    </section>
+
+    <!-- Meetings & Events Capacities -->
+    <section id="meetings" class="container section-pad">
+      <p class="eyebrow">Meetings &amp; Events</p>
+      <h2 class="section-title">6 halls in Bahir Dar (500+ to 30) &amp; 3 halls in Gondar (200 to 40).</h2>
+      <div class="table-wrap mt-lg">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Venue</th>
+              <th>Area (m²)</th>
+              <th>Theater</th>
+              <th>Boardroom</th>
+            </tr>
+          </thead>
+          <tbody id="meetings-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Custom Meeting Hall Planner -->
+      <div class="mtg-customizer mt-lg">
+        <div class="mtg-customizer-head">
+          <div>
+            <p class="eyebrow">Tailored Venue Configurator</p>
+            <h3 class="section-title-sm">Customize a Meeting Hall to Your Preference</h3>
+          </div>
+          <span id="mtg-estimate-badge" class="estimate-tag">0 ETB</span>
+        </div>
+        <form id="mtg-customizer-form" class="mtg-customizer-grid">
+          <div class="field-group">
+            <label for="mtg-property">Destination</label>
+            <select id="mtg-property">
+              <option value="bahir-dar">Bahir Dar (6 Halls)</option>
+              <option value="gondar">Gondar (3 Halls)</option>
+              <option value="debre-tabor" disabled>Debre Tabor (Coming Soon)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="mtg-purpose">Event Type</label>
+            <select id="mtg-purpose">
+              <option value="Conference / Summit">Conference / Summit</option>
+              <option value="Executive Boardroom">Executive Boardroom</option>
+              <option value="NGO / Training Workshop">NGO / Training Workshop</option>
+              <option value="Wedding & Banquet">Wedding &amp; Banquet</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="mtg-layout">Seating Formation</label>
+            <select id="mtg-layout">
+              <option value="theater">Theater</option>
+              <option value="u_shape">U-Shape</option>
+              <option value="boardroom">Boardroom</option>
+              <option value="classroom">Classroom</option>
+              <option value="banquet">Banquet / Round Tables</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="mtg-attendees">Attendees (10 – 520)</label>
+            <input type="number" id="mtg-attendees" min="10" max="520" value="80" />
+          </div>
+          <div class="field-group">
+            <label for="mtg-hall">Preferred Hall (Auto-Matched)</label>
+            <select id="mtg-hall"></select>
+          </div>
+          <div class="field-group">
+            <label for="mtg-date">Preferred Date</label>
+            <input type="date" id="mtg-date" />
+          </div>
+          <div class="mtg-addons-row">
+            <label class="chk-item"><input type="checkbox" class="mtg-addon" value="LED Stage Wall & Dual Projectors" data-etb="18500" data-usd="148" /> LED Wall &amp; Projectors</label>
+            <label class="chk-item"><input type="checkbox" class="mtg-addon" value="Wireless Microphones" data-etb="5500" data-usd="44" checked /> Wireless Microphones</label>
+            <label class="chk-item"><input type="checkbox" class="mtg-addon" value="Dedicated Fiber Wi-Fi" data-etb="6000" data-usd="48" checked /> Dedicated Fiber Wi-Fi</label>
+            <label class="chk-item"><input type="checkbox" class="mtg-addon" value="Coffee Ceremony & Breaks" data-etb="750" data-usd="6" data-perguest="1" checked /> Coffee Ceremony &amp; Breaks</label>
+            <label class="chk-item"><input type="checkbox" class="mtg-addon" value="Working Buffet Lunch" data-etb="1650" data-usd="13" data-perguest="1" /> Working Buffet Lunch</label>
+            <label class="chk-item"><input type="checkbox" class="mtg-addon" value="Stage & Floral Decor" data-etb="15000" data-usd="120" /> Stage &amp; Floral Decor</label>
+          </div>
+          <div class="field-group">
+            <label for="mtg-guest-name">Organizer Name</label>
+            <input type="text" id="mtg-guest-name" placeholder="Full Name" required />
+          </div>
+          <div class="field-group">
+            <label for="mtg-guest-email">Email / Organization</label>
+            <input type="text" id="mtg-guest-email" placeholder="name@company.com" required />
+          </div>
+          <div class="mtg-actions-row">
+            <button type="submit" class="btn-navy">Submit Custom Hall Proposal</button>
+            <a id="mtg-wa-link" href="https://wa.me/251909919191" target="_blank" rel="noopener noreferrer" class="btn-wa">Send via WhatsApp</a>
+          </div>
+        </form>
+        <p id="mtg-feedback" class="form-feedback"></p>
+      </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section id="offers" class="surface-white border-y">
+      <div class="container section-pad">
+        <p class="eyebrow" data-i18n="offers.eyebrow">Special Offers</p>
+        <h2 class="section-title" data-i18n="offers.title">Direct privileges and seasonal packages.</h2>
+        <div id="offers-grid" class="grid-4 mt-lg"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-lockup">
+          <span class="logo-ring">
+            <img src="/assets/aistudio/Abstract_Navy_Globe_with_Orange_Sun_250505fb.png" alt="ናይል ቪው ሆቴል Logo" />
+          </span>
+          <span class="brand-name white-text">ናይል ቪው ሆቴል</span>
+        </div>
+        <p class="footer-note">Bahir Dar · Gondar · Debre Tabor, Ethiopia</p>
+      </div>
+      <div>
+        <h4>Properties</h4>
+        <p>Bahir Dar: +251 58 220 4800</p>
+        <p>Gondar: +251 58 111 6200</p>
+        <p>Debre Tabor: Coming Soon</p>
+      </div>
+      <div>
+        <h4>Architecture &amp; Display</h4>
+        <p>HTML5, CSS3, Vanilla JavaScript &amp; Java 21 / Spring Boot REST Backend</p>
+        <p class="footer-tools-row">
+          <button type="button" id="currency-btn" class="currency-btn">ETB</button>
+          <a href="/api/reservations" class="footer-admin-link">Admin</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Direct Booking Enquiry Modal -->
+  <div id="booking-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="booking-modal-title">Direct Reservation Enquiry</h2>
+        <button type="button" id="close-booking-modal" class="close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-notice">
+        Benefits of direct booking: Free airport transfer and Express check-in / Late Check-Out.
+      </p>
+      <form id="booking-submit-form" class="modal-body">
+        <div class="form-row-2">
+          <label class="field">
+            <span>Hotel</span>
+            <select id="modal-property"></select>
+          </label>
+          <label class="field">
+            <span>Room Category</span>
+            <select id="modal-room"></select>
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="field">
+            <span>Check-in</span>
+            <input type="date" id="modal-checkin" required />
+          </label>
+          <label class="field">
+            <span>Check-out</span>
+            <input type="date" id="modal-checkout" required />
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="field">
+            <span>Guest Full Name</span>
+            <input type="text" id="modal-name" required />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input type="email" id="modal-email" required />
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label class="field">
+            <span>Phone</span>
+            <input type="tel" id="modal-phone" required />
+          </label>
+          <label class="field">
+            <span>Promo Code</span>
+            <input type="text" id="modal-promo" placeholder="e.g. NILEDIRECT" />
+          </label>
+        </div>
+        <div class="vip-transfer-box">
+          <label class="vip-check-label">
+            <input type="checkbox" id="modal-vip-transfer" />
+            <span><strong>VIP Luxury Airport Transfer</strong> — Request chauffeur-driven airport pickup</span>
+          </label>
+          <div id="modal-vip-vehicle-wrap" class="vip-vehicle-options hidden">
+            <label class="vip-radio-card">
+              <input type="radio" name="modal-vip-vehicle" value="Luxury" checked />
+              <span>Luxury</span>
+            </label>
+            <label class="vip-radio-card">
+              <input type="radio" name="modal-vip-vehicle" value="Toyota Land Cruiser" />
+              <span>Toyota Land Cruiser</span>
+            </label>
+          </div>
+        </div>
+        <label class="field">
+          <span>Special Requests (Early check-in, airport shuttle, etc.)</span>
+          <textarea id="modal-notes" rows="2"></textarea>
+        </label>
+        <div class="modal-footer">
+          <span id="modal-estimate" class="estimate-tag"></span>
+          <button type="submit" class="btn-navy">Submit Enquiry</button>
+        </div>
+        <p id="modal-feedback" class="form-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Right-Side Flip-In & Flip-Out Booking & WhatsApp Dock -->
+  <div id="right-flip-dock" class="flip-dock-stage">
+    <button type="button" id="flip-dock-open" class="flip-dock-tab" aria-expanded="false" aria-controls="flip-dock-panel">
+      <span class="wa-badge" aria-hidden="true">WA</span>
+      <span class="flip-tab-label">Book · WhatsApp</span>
+    </button>
+    <aside id="flip-dock-panel" class="flip-dock-panel" aria-hidden="true">
+      <div class="flip-dock-head">
+        <div>
+          <strong>Direct Desk &amp; WhatsApp</strong>
+          <small>Instant reservation &amp; chat</small>
+        </div>
+        <button type="button" id="flip-dock-close" class="close-btn white-text" aria-label="Flip panel in">&rsaquo;</button>
+      </div>
+      <div class="flip-dock-body">
+        <label class="field">
+          <span>Property</span>
+          <select id="dock-property">
+            <option value="bahir-dar" data-phone="251909919191">Bahir Dar (+251 90 991 9191)</option>
+            <option value="gondar" data-phone="251975787878">Gondar (+251 97 578 7878)</option>
+            <option value="debre-tabor" disabled>Debre Tabor (Coming Soon)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Message</span>
+          <textarea id="dock-message" rows="2" placeholder="Room preference, shuttle, or dates..."></textarea>
+        </label>
+        <a id="dock-wa-link" href="https://wa.me/251909919191" target="_blank" rel="noopener noreferrer" class="btn-wa btn-full">Chat on WhatsApp</a>
+        <button type="button" id="dock-book-btn" class="btn-navy btn-full">Book Now Online</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Floating AI Hotel Concierge -->
+  <button type="button" id="concierge-fab" class="concierge-fab">How can we make your stay exceptional?</button>
+  <aside id="concierge-drawer" class="concierge-drawer hidden" aria-label="AI Hotel Concierge">
+    <div class="concierge-head">
+      <strong>ናይል ቪው ሆቴል Concierge</strong>
+      <button type="button" id="concierge-close" class="close-btn white-text">&times;</button>
+    </div>
+    <div id="concierge-messages" class="concierge-messages">
+      <div class="msg-bot">How can we make your stay exceptional? Ask about Bahir Dar, Gondar, or Debre Tabor rooms, meeting halls, or spa services.</div>
+    </div>
+    <form id="concierge-form" class="concierge-input-row">
+      <input type="text" id="concierge-input" placeholder="Ask a question..." required />
+      <button type="submit" class="btn-gold">Send</button>
+    </form>
+  </aside>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

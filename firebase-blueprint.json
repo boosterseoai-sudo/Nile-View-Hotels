@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "Property": {
+      "title": "Property",
+      "description": "Independently managed Nile View Hotels property (Bahir Dar, Gondar, or Debre Tabor).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 64 },
+        "nameEn": { "type": "string", "maxLength": 120 },
+        "nameAm": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 80 },
+        "region": { "type": "string", "maxLength": 80 },
+        "baseCurrency": { "type": "string", "enum": ["ETB", "USD"] },
+        "status": { "type": "string", "enum": ["active", "maintenance", "draft"] }
+      },
+      "required": ["id", "slug", "nameEn", "city", "baseCurrency", "status"]
+    },
+    "RoomCategory": {
+      "title": "RoomCategory",
+      "description": "Property-specific room inventory and rack rates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "propertyId": { "type": "string", "maxLength": 64 },
+        "nameEn": { "type": "string", "maxLength": 120 },
+        "rackRateEtb": { "type": "number" },
+        "rackRateUsd": { "type": "number" },
+        "maxAdults": { "type": "integer" },
+        "maxChildren": { "type": "integer" }
+      },
+      "required": ["id", "propertyId", "nameEn", "rackRateEtb", "rackRateUsd"]
+    },
+    "ReservationEnquiry": {
+      "title": "ReservationEnquiry",
+      "description": "Direct booking enquiry awaiting live PMS verification and confirmation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "referenceCode": { "type": "string", "maxLength": 32 },
+        "propertyId": { "type": "string", "maxLength": 64 },
+        "roomId": { "type": "string", "maxLength": 64 },
+        "checkIn": { "type": "string", "maxLength": 16 },
+        "checkOut": { "type": "string", "maxLength": 16 },
+        "adults": { "type": "integer" },
+        "children": { "type": "integer" },
+        "roomsCount": { "type": "integer" },
+        "guestName": { "type": "string", "maxLength": 120 },
+        "guestEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "guestPhone": { "type": "string", "maxLength": 40 },
+        "displayCurrency": { "type": "string", "enum": ["ETB", "USD"] },
+        "quotedTotalEtb": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending_pms", "contacted", "confirmed_pms", "cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["unpaid_enquiry", "pending_gateway", "paid_verified", "refunded"] }
+      },
+      "required": ["id", "propertyId", "roomId", "checkIn", "checkOut", "guestName", "guestEmail", "status"]
+    },
+    "GuestServiceRequest": {
+      "title": "GuestServiceRequest",
+      "description": "Digital guest service request routed to the appropriate property department.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "propertyId": { "type": "string", "maxLength": 64 },
+        "category": { "type": "string", "enum": ["digital_checkin", "airport_transfer", "room_service", "laundry", "dining", "general", "complaint"] },
+        "department": { "type": "string", "enum": ["Front Office", "Concierge", "Food & Beverage", "Housekeeping", "Management"] },
+        "guestName": { "type": "string", "maxLength": 120 },
+        "roomNumber": { "type": "string", "maxLength": 24 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["new", "in_progress", "resolved"] }
+      },
+      "required": ["id", "propertyId", "category", "department", "guestName", "details", "status"]
+    },
+    "StaffUser": {
+      "title": "StaffUser",
+      "description": "RBAC staff account profile with assigned property scope.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": {
+          "type": "string",
+          "enum": ["super_admin", "general_manager", "reservation_manager", "sales_marketing", "front_office", "content_admin"]
+        },
+        "assignedPropertyIds": { "type": "array" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable administrative audit trail record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "actorRole": { "type": "string", "maxLength": 48 },
+        "action": { "type": "string", "maxLength": 200 },
+        "propertyId": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "actorEmail", "action"]
+    }
+  },
+  "firestore": {
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Publicly readable hotel property metadata; writable by Super Admin and assigned General Manager / Content Admin."
+    },
+    "/properties/{propertyId}/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/RoomCategory" },
+      "description": "Property-specific room categories and base rates."
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/ReservationEnquiry" },
+      "description": "Direct booking enquiries and PMS reservation records; PII restricted to authorized staff."
+    },
+    "/guestServices/{requestId}": {
+      "schema": { "$ref": "#/entities/GuestServiceRequest" },
+      "description": "Incoming digital guest service requests routed by property and department."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/StaffUser" },
+      "description": "Staff RBAC profiles and property assignments."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Administrative audit log entries."
+    }
+  }
+}

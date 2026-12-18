@@ -1,0 +1,6 @@
+{
+  "name": "Nile View Hotels",
+  "description": "Next-generation multi-property luxury hospitality website and digital management platform for Nile View Hotels in Bahir Dar, Gondar, and Debre Tabor, Ethiopia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
